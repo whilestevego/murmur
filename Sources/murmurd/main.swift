@@ -425,6 +425,9 @@ actor Speaker {
     log("audio output changed")
     // Stopping the player calls its scheduled buffers' completion handlers.
     player.stop()
+    // The engine can still report that it's running after the change, but it never plays again on the new device. Its
+    // buffers then never finish, so murmurd stays silent and never exits.
+    engine.stop()
   }
 
   /// Records that a buffer finished playing.
